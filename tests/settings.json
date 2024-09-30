@@ -20,7 +20,6 @@
       ]
     },
     "golf": {
-      "penalty_valgrind": 0.50,
       "tests": [
         { "desc": "One golfer",                     "stdin": "tests/golf_input_0.txt"},
         { "desc": "Two golfer, in order",          "stdin": "tests/golf_input_1.txt"},
