@@ -21,7 +21,7 @@ main:
 
     #exiting main
     # Restore registers from the stack
-    lw $ra 0($sp)
+    lw $ra, 0($sp)
     addi $sp, $sp, 8
 
     #return
@@ -61,8 +61,7 @@ FofN:
     jr $ra
 
 _base_case:
-    li $t3, 2
-    move $v0, $t3
+    li $v0, 2
     lw $ra, 0($sp)
     addi $sp, $sp, 8
     jr $ra
