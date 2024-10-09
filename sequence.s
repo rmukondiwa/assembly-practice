@@ -2,17 +2,18 @@ main:
     #Save callee saved registers on stack
     addi $sp, $sp, -8
     sw $ra, 0($sp)
-    sw $a1, 4($sp) #to save n
+    lw $a1, 4($a0) #to save n
 
     #declaring the Nth Number and making the argument and integer
 
 
     # doing the atoi part of n which requires a loop, 48 is ascii value of 0
-    move $a1, $a1
+    li $t0, 0
+    li $t2, 48 
+    #move $a1, $a1
     jal atoi_loop
     move $t1, $v0
-    #li $t4, 0
-    #li $t5, 48 
+
 
     # int sequence = Power(3,n)-3, sequence($t4) is $t3
     # making argument base = 3 and exponent n
@@ -64,7 +65,7 @@ _for_loop:
     j _for_loop
 
 _exit_for_loop:
-    jr power
+    jr $ra
 
 #looping thru characters and subtracting 48 to convert to int
 #we then multiply by 10 to shift the ints then add to result
@@ -78,8 +79,8 @@ atoi_loop:
     add $t1, $t1, $t3
 
     addi $a1, $a1, 1
-
     j atoi_loop
 
 _exit_atoi:
     move $v0, $t1
+    jr $ra
