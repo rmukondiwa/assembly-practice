@@ -1,5 +1,8 @@
 .text
 main:
+    #Save callee saved registers on stack
+    addi $sp, $sp, -8
+    sw $ra, 0($sp)
     #getting user input
     li $v0, 5
     syscall
@@ -9,16 +12,33 @@ main:
     # making argument user input
     move $a0, $t1 #$a0 holds n
     jal FofN
+    move $t2, $v0     #recurse = FofN(n)
+
+    #printing the integer
+    li $v0, 1
+    move $a0, $t2
+    syscall
+
+    #exiting main
+    # Restore registers from the stack
+    lw $ra 0($sp)
+    addi $sp, $sp, 8
+
+    #return
+    jr $ra
 
 FofN:
     addi $sp, $sp, -8
     sw $ra, 0($sp)
+    sw $a0, 4($sp)          #Saving $a0 before it gets modified
 
     beqz $a0, _base_case
 
     #3*(FofN(n-1))-17;
     addi $a0, $a0, -1
-    j FofN
+    jal FofN
+    lw $a0, 4($sp)          #Restoring original $a0 after recursive call
+
     addi $t8, $v0, -17      #FofN(n-1))-17
     li $t9, 3
     mult $t8, $t9
@@ -26,7 +46,7 @@ FofN:
 
     addi $t0, $a0, 1        #(n+1)
     li $t4, 2               #$t4 = 2
-    mult $t2, $t4            #2*(n+1)
+    mult $t0, $t4            #2*(n+1)
     mflo $t5                #$t5 = 2*(n+1)
 
     add $t6, $t5, $t7      #response = $t6
@@ -43,3 +63,6 @@ FofN:
 _base_case:
     li $t3, 2
     move $v0, $t3
+    lw $ra, 0($sp)
+    addi $sp, $sp, 8
+    jr $ra
