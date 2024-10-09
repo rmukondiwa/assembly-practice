@@ -39,10 +39,11 @@ FofN:
     jal FofN
     lw $a0, 4($sp)          #Restoring original $a0 after recursive call
 
-    addi $t8, $v0, -17      #FofN(n-1))-17
+    move $t8, $v0      #FofN(n-1))-17
     li $t9, 3
     mult $t8, $t9
     mflo $t7
+    addi $t7, $t7, -17
 
     addi $t0, $a0, 1        #(n+1)
     li $t4, 2               #$t4 = 2
