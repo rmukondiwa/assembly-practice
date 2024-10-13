@@ -23,13 +23,8 @@ main:
     #getting par user input
     li $v0, 5
     syscall
-    move $v0, _golferPar_input
-
-repeat_par_message:
-    li $v0, 4
-    la $a0, _golferPar_message
-    syscall 
-    j repeat_par_message
+    move $t0, $v0
+    sw $t0, _golferPar_input
 
 getGolferName:
     li $v0, 4
@@ -41,17 +36,13 @@ getGolferName:
     li $a1, 64
     syscall
 
-    #copying golfer into tempname
-    la $a0, _tempName_space
-    la $a1, _golferName_input
-    jal strncpy
-
     #checking if input is DOne
-    la $a0, _golferName_input
+    la $a0, _tempName_space
     la $a1, lastLine
     jal strcmp
     beqz $v0, endList
 
+    #get shots
     li $v0, 4
     la $a0, _golferSwings_input
     syscall
@@ -82,29 +73,45 @@ getGolferName:
     move $a1, $t1
     jal insertGolfer
     sw $v0, head
+    j getGolferName
+    #copying golfer into tempname
+    #la $a0, _tempName_space
+    #la $a1, _golferName_input
+    #jal strncpy
+    #beqz $v0, endList
 
 endList:
+#printing list
     lw $a0, head
     jal printList
 
-    #free
+    #free List
     lw $a0, head
+    jal freeList
 
+    #exiting
+    li $v0, 10
     j $ra
 
-strncpy:
+strcmp:
     li $t0, 0
 
-copyLoop:
+strcmpLoop:
     lb $t1, 0($a0)
-    sb $t1, 0($a1)
-    beqz $t1, finish
+    sb $t2, 0($a1)
+    beqz $t1, finish_strcmp
+    beqz $t2, finish_strcmp
+    bne $t1, $t2, branchNotEqual
     addi $a0, $a0, 1
     addi $a1, $a1, 1
-    addi $t0, $t0, 1
-    j copyLoop
+    j strcmpLoop
 
-finish:
+branchNotEqual:
+    li $v0, 1
+    jr $ra
+
+finish_strcmp:
+    li $v0, 0
     jr $ra
 
 insertGolfer:
@@ -121,6 +128,8 @@ addToFront:
     move $v0, $a1
     jr $ra
 
+finish:
+    jr $ra
 searchList:
     lw $t2, 76($t0)
     beqz $t2, addToEnd
@@ -147,6 +156,7 @@ printList:
     beqz $a0, finish
 
 printGolfers:
+#printing their name and reltopar
     li $v0, 4
     la $a0, 0($a0)
     syscall
@@ -157,7 +167,7 @@ printGolfers:
 
 positivePrint:
     li $v0, 4
-    la $a0, positivePrint
+    la $a0, _positive_sign
     syscall
 
 print_relToPar:
@@ -168,6 +178,7 @@ print_relToPar:
     j printGolfers
 
 freeList: 
+    beqz $a0, finishFree
     lw $t1, 76($a0)
     beqz $t1, finishFree
     move $a0, $t1
