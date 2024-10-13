@@ -81,6 +81,9 @@ getGolferName:
     #beqz $v0, endList
 
 endList:
+#sorting list
+    lw $a0, head
+    jal sort
 #printing list
     lw $a0, head
     jal printList
@@ -94,7 +97,7 @@ endList:
     j $ra
 
 strcmp:
-    li $t0, 0
+    li $t0, 0       #index counter
 
 strcmpLoop:
     lb $t1, 0($a0)
