@@ -185,7 +185,7 @@ sort:
     beqz $t0, finishSort
 sortLoop:
     move $t1, $t0 #outer loop
-    move $t2, 76($t0) #$t2 = current -> next
+    lw $t2, 76($t0) #$t2 = current -> next
 
     beqz $t2, finishOuterLoop
 
