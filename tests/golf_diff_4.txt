@@ -1,0 +1,21 @@
+1,6c1,13
+< Clark -3
+< Nichols -3
+< Trevino -1
+< Woods +4
+< Schauffele +5
+< Scrub +9
+---
+> Exception occurred at PC=0x004000d4
+> 0x10020048
+>   Exception 7  [Bad data address]  occurred and ignored
+> Exception occurred at PC=0x004000dc
+> 0x00000009
+>   Exception 7  [Bad data address]  occurred and ignored
+> Exception occurred at PC=0x00400180
+> 0x10020048
+>   Exception 7  [Bad data address]  occurred and ignored
+> Exception occurred at PC=0x004000d4
+> 0x10020090
+>   Exception 7  [Bad data address]  occurred and ignored
+> Read from unused memory-mapped IO address (0xfffffffd)

@@ -1,0 +1,4 @@
+Exception occurred at PC=0x004000d4
+0x10020048
+  Exception 7  [Bad data address]  occurred and ignored
+Read from unused memory-mapped IO address (0xffffffff)

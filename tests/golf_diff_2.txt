@@ -1,0 +1,17 @@
+1,2c1,13
+< Woods -2
+< Scrub +3
+---
+> Exception occurred at PC=0x004000d4
+> 0x10020048
+>   Exception 7  [Bad data address]  occurred and ignored
+> Exception occurred at PC=0x004000dc
+> 0x00000003
+>   Exception 7  [Bad data address]  occurred and ignored
+> Exception occurred at PC=0x00400180
+> 0x10020048
+>   Exception 7  [Bad data address]  occurred and ignored
+> Exception occurred at PC=0x004000d4
+> 0x10020090
+>   Exception 7  [Bad data address]  occurred and ignored
+> Read from unused memory-mapped IO address (0xfffffffe)

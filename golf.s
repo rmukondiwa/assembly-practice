@@ -7,7 +7,7 @@
    _golferSwings_input: .asciiz "Player's shots: "
    newline: .asciiz "\n"
    head: .word 0
-   _golfer_size: .word 76
+   _golfer_size: .word 72
    lastLine: .asciiz "DONE"
    _tempName_space: .space 64
    _golferName_space: .space 64
@@ -56,7 +56,7 @@ getGolferName:
 
     #storing memory for golf size
     li $v0, 9
-    li $a0, 76
+    li $a0, 72
     syscall
     move $t1, $v0
 
@@ -65,10 +65,20 @@ getGolferName:
     sub $t3, $t0, $t2
 
     #storing relToPar and the shots
-    sw $t3, 72($t1)
-    sw $t0, 64($t1)
+    sw $t3, 64($t1)
+    sw $t0, 68($t1)
     li $t4, 0
-    sw $t4, 76($t1)
+    sw $t4, 72($t1)
+
+    #copying golfer into tempname
+    #la $t3, _tempName_space
+    move $t4, $t1 
+    copyName:
+        lb $t5, 0($t3)
+        sb $t5, 0($t4)
+        addi $t3, $t3, 1
+        addi $t4, $t4, 1
+        bnez $t5, copyName
 
     #insertGolfer
     lw $a0, head
@@ -76,11 +86,7 @@ getGolferName:
     jal insertGolfer
     sw $v0, head
     j getGolferName
-    #copying golfer into tempname
-    #la $a0, _tempName_space
-    #la $a1, _golferName_input
-    #jal strncpy
-    #beqz $v0, endList
+    
 
 endList:
 #sorting list
@@ -129,14 +135,12 @@ insertGolfer:
     beqz $v0, searchList
 
 addToFront:
-    sw $a0, 76($a1)
+    sw $a0, 72($a1)
     move $v0, $a1
     jr $ra
 
-finish:
-    jr $ra
 searchList:
-    lw $t2, 76($t0)
+    lw $t2, 72($t0)
     beqz $t2, addToEnd
     move $a0, $t2
     move $a1, $a1
@@ -146,14 +150,14 @@ searchList:
     j searchList
 
 insert:
-    sw $t2, 76($a1)
-    sw $a1, 76($t0)
+    sw $t2, 72($a1)
+    sw $a1, 72($t0)
     move $v0, $a0
     jr $ra
 
 addToEnd:
-    sw $a1, 76($t0)
-    sw $zero, 76($a1)
+    sw $a1, 72($t0)
+    sw $zero, 72($a1)
     move $v0, $a0
     jr $ra
 
@@ -166,7 +170,7 @@ printGolfers:
     la $a0, 0($a0)
     syscall
 
-    lw $t0, 72($a0)
+    lw $t0, 64($a0)
     bgez $t0, positivePrint
     j print_relToPar
 
@@ -179,15 +183,18 @@ print_relToPar:
     li $v0, 1
     move $a0, $t0
     syscall
-    lw $a0, 76($a0)
+    lw $a0, 72($a0)
     j printGolfers
+
+finish:
+    jr $ra
 
 sort:
     move $t0, $a0
     beqz $t0, finishSort
 sortLoop:
     move $t1, $t0 #outer loop
-    lw $t2, 76($t0) #$t2 = current -> next
+    lw $t2, 72($t0) #$t2 = current -> next
 
     beqz $t2, finishOuterLoop
 
@@ -202,10 +209,10 @@ sortLoop:
 
 swap: 
     #swapping t1 and t2 in list
-    lw $t3, 76($t2)
-    sw $t2, 76($t1)
-    sw $t1, 76($t2)
-    sw $t3, 76($t0)
+    lw $t3, 72($t2)
+    sw $t2, 72($t1)
+    sw $t1, 72($t2)
+    sw $t3, 72($t0)
 
     j sortLoop
 
@@ -213,8 +220,8 @@ finishOuterLoop:
     jr $ra
 
 compare:
-    lw $t1, 72($a0)
-    lw $t2, 72($a1)
+    lw $t1, 64($a0)
+    lw $t2, 64($a1)
     blt $t1, $t2, branchLessThan
     bgt $t1, $t2, branchGreaterThan
 
@@ -234,14 +241,8 @@ finishSort:
     jr $ra
 freeList: 
     beqz $a0, finishFree
-    lw $t1, 76($a0)
-    beqz $t1, finishFree
-    move $a0, $t1
+    lw $t1, 72($a0)
     jal freeList
 
 finishFree:
-    li $v0, 9
-    syscall
-
     jr $ra
-
