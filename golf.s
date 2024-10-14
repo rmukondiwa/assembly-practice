@@ -15,6 +15,8 @@
 
 .text
 main:
+    li $t0, 0        # Set head pointer to null
+    sw $t0, head     # Initialize head of the linked list
     #user input or the player's par
     li $v0, 4
     la $a0, _golferPar_message        #Player's par: 
@@ -54,7 +56,7 @@ getGolferName:
 
     #storing memory for golf size
     li $v0, 9
-    lw $a0, _golfer_size
+    li $a0, 76
     syscall
     move $t1, $v0
 
