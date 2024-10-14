@@ -101,7 +101,7 @@ strcmp:
 
 strcmpLoop:
     lb $t1, 0($a0)
-    sb $t2, 0($a1)
+    lb $t2, 0($a1)
     beqz $t1, finish_strcmp
     beqz $t2, finish_strcmp
     bne $t1, $t2, branchNotEqual
@@ -180,6 +180,38 @@ print_relToPar:
     lw $a0, 76($a0)
     j printGolfers
 
+sort:
+    move $t0, $a0
+    beqz $t0, finishSort
+sortLoop:
+    move $t1, $t0 #outer loop
+    move $t2, 76($t0) #$t2 = current -> next
+
+    beqz $t2, finishOuterLoop
+
+    move $a0, $t1
+    move $a1, $t2
+    jal compare
+
+    bnez $v0, swap
+
+    move $t0, $t2
+    j sortLoop
+
+swap: 
+    #swapping t1 and t2 in list
+    lw $t3, 76($t2)
+    sw $t2, 76($t1)
+    sw $t1, 76($t2)
+    sw $t3, 76($t0)
+
+    j sortLoop
+
+finishOuterLoop:
+    jr $ra
+
+finishSort:
+    jr $ra
 freeList: 
     beqz $a0, finishFree
     lw $t1, 76($a0)
