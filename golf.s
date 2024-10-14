@@ -210,6 +210,24 @@ swap:
 finishOuterLoop:
     jr $ra
 
+compare:
+    lw $t1, 72($a0)
+    lw $t2, 72($a1)
+    blt $t1, $t2, brachLessThan
+    bgt $t1, $t2, branchGreaterThan
+
+    #If equal
+    la $a0, 0($a0)
+    la $a1, 0($a1)
+    jal strcmp
+    jr $ra
+
+branchLessThan:
+    li $v0, -1
+    jr $ra
+branchGreaterThan:
+    li $v0, 1
+    jr $ra
 finishSort:
     jr $ra
 freeList: 
