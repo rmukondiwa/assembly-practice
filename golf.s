@@ -213,7 +213,7 @@ finishOuterLoop:
 compare:
     lw $t1, 72($a0)
     lw $t2, 72($a1)
-    blt $t1, $t2, brachLessThan
+    blt $t1, $t2, branchLessThan
     bgt $t1, $t2, branchGreaterThan
 
     #If equal
