@@ -1,18 +1,32 @@
-SPIM Version 8.0 of January 8, 2010
-Copyright 1990-2010, James R. Larus.
-All Rights Reserved.
-See the file README for a full copyright notice.
-Loaded: /usr/lib/spim/exceptions.s
-Player's par: Player's par: Player's shots: Exception occurred at PC=0x004000d4
-  Bad address in data/stack read: 0x10020048
+Loaded: /opt/homebrew/Cellar/spim/9.1.24/share/exceptions.s
+Enter par: Player name: Scrub
+
+Player's swings: 80Exception occurred at PC=0x0040023c
+  Bad address in data/stack read: 0x00000048
   Exception 7  [Bad data address]  occurred and ignored
-Exception occurred at PC=0x004000dc
-  Bad address in data/stack read: 0x00000009
+Player name: Clark
+
+Player's swings: 68Exception occurred at PC=0x0040023c
+  Bad address in data/stack read: 0x00000048
   Exception 7  [Bad data address]  occurred and ignored
-Exception occurred at PC=0x00400180
-  Bad address in data/stack read: 0x10020048
+Player name: Woods
+
+Player's swings: 75Exception occurred at PC=0x0040023c
+  Bad address in data/stack read: 0x00000048
   Exception 7  [Bad data address]  occurred and ignored
-Player's par: Player's shots: Exception occurred at PC=0x004000d4
-  Bad address in data/stack read: 0x10020090
+Player name: Nichols
+
+Player's swings: 68Exception occurred at PC=0x0040023c
+  Bad address in data/stack read: 0x00000048
   Exception 7  [Bad data address]  occurred and ignored
-Read from unused memory-mapped IO address (0xfffffffd)
+Player name: Schauffele
+
+Player's swings: 76Exception occurred at PC=0x0040023c
+  Bad address in data/stack read: 0x00000048
+  Exception 7  [Bad data address]  occurred and ignored
+Player name: Trevino
+
+Player's swings: 70Exception occurred at PC=0x0040023c
+  Bad address in data/stack read: 0x00000048
+  Exception 7  [Bad data address]  occurred and ignored
+Player name: DONE

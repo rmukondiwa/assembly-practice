@@ -1,10 +1,10 @@
 .data
    _input_error: .asciiz "Input invalid \n"
    _golferName_input: .asciiz "Player name: "
-   _golferPar_message: .asciiz "Player's par: "
+   _golferPar_message: .asciiz "Enter par: "
    _golferPar_input: .word 0
    _positive_sign: .asciiz "+"
-   _golferSwings_input: .asciiz "Player's shots: "
+   _golferSwings_input: .asciiz "Player's swings: "
    newline: .asciiz "\n"
    head: .word 0
    _golfer_size: .word 72
@@ -15,6 +15,9 @@
 
 .text
 main:
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
+
     li $t0, 0        # Set head pointer to null
     sw $t0, head     # Initialize head of the linked list
     #user input or the player's par
@@ -28,21 +31,45 @@ main:
     move $t0, $v0
     sw $t0, _golferPar_input
 
-getGolferName:
+getGolferInfo:
+#loop for multiple inputs
+golferInputLoop:
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
+
     li $v0, 4
-    la $a0, _golferPar_message
+    la $a0, _golferName_input
     syscall
 
+    #reading golfer name input
     li $v0, 8
     la $a0, _tempName_space
     li $a1, 64
     syscall
 
+    # Printint the golfer name to make it's being read correctly
+    li $v0, 4
+    la $a0, _tempName_space        # Print the golfer name to ensure input is correct
+    syscall
+
     #checking if input is DOne
     la $a0, _tempName_space
     la $a1, lastLine
+
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
+
     jal strcmp
+
+    lw $ra, 0($sp)
+    addi $sp, $sp, 4
+
     beqz $v0, endList
+
+    #clear buffer
+    li $v0, 4
+    la $a0, newline
+    syscall
 
     #get shots
     li $v0, 4
@@ -54,9 +81,14 @@ getGolferName:
     syscall
     move $t0, $v0
 
+        # Debug: Print the swings (shots) input
+    li $v0, 1
+    move $a0, $t0                  # Print the number of swings
+    syscall
+
     #storing memory for golf size
     li $v0, 9
-    li $a0, 72
+    li $a0, 76
     syscall
     move $t1, $v0
 
@@ -71,40 +103,67 @@ getGolferName:
     sw $t4, 72($t1)
 
     #copying golfer into tempname
-    #la $t3, _tempName_space
+    la $t3, _tempName_space
     move $t4, $t1 
-    copyName:
-        lb $t5, 0($t3)
-        sb $t5, 0($t4)
-        addi $t3, $t3, 1
-        addi $t4, $t4, 1
-        bnez $t5, copyName
 
-    #insertGolfer
+copyName:
+   addi $sp, $sp, -4
+    sw $ra, 0($sp)
+    lb $t5, 0($t3)
+    sb $t5, 0($t4)
+    addi $t3, $t3, 1
+    addi $t4, $t4, 1
+    bnez $t5, copyName
+
+#insertGolfer
     lw $a0, head
     move $a1, $t1
     jal insertGolfer
-    sw $v0, head
-    j getGolferName
-    
 
+    lw $ra, 0($sp)
+    addi $sp, $sp, 4
+
+    sw $v0, head
+    j golferInputLoop
+    
 endList:
-#sorting list
     lw $a0, head
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
+
+#sorting list
     jal sort
+
+    lw $ra, 0($sp)
+    addi $sp, $sp, 4
+
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
 #printing list
     lw $a0, head
     jal printList
 
+    lw $ra, 0($sp)
+    addi $sp, $sp, 4
+
     #free List
     lw $a0, head
+
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
+
     jal freeList
 
+    # Restore $ra 
+    lw $ra, 0($sp)
+    addi $sp, $sp, 4
     #exiting
-    li $v0, 10
-    j $ra
+    jr $ra
 
 strcmp:
+    addi $sp, $sp, -8
+    sw $s0, 0($sp)
+    sw $s1, 4($sp)
     li $t0, 0       #index counter
 
 strcmpLoop:
@@ -124,23 +183,43 @@ branchNotEqual:
 finish_strcmp:
     li $v0, 0
     jr $ra
+doneStrcmp:
+    lw $s0, 0($sp)
+    lw $s1, 4($sp)
+    addi $sp, $sp, 8
+    jr $ra
 
 insertGolfer:
+    addi $sp, $sp, -8
+    sw $s0, 0($sp)
+    sw $s1, 4($sp)
+
     beqz $a0, addToFront
 
     #compare and insert
     move $t0, $a0
     move $t1, $a1
+
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
     jal compare
+
+    lw $ra, 0($sp)
+    addi $sp, $sp, 4
+
     beqz $v0, searchList
 
+    lw $s0, 0($sp)
+    lw $s1, 4($sp)
+    addi $sp, $sp, 8
+    jr $ra
 addToFront:
-    sw $a0, 72($a1)
+    sw $a0, 68($a1)
     move $v0, $a1
     jr $ra
 
 searchList:
-    lw $t2, 72($t0)
+    lw $t2, 68($t0)
     beqz $t2, addToEnd
     move $a0, $t2
     move $a1, $a1
@@ -150,14 +229,14 @@ searchList:
     j searchList
 
 insert:
-    sw $t2, 72($a1)
-    sw $a1, 72($t0)
+    sw $t2, 68($a1)
+    sw $a1, 68($t0)
     move $v0, $a0
     jr $ra
 
 addToEnd:
-    sw $a1, 72($t0)
-    sw $zero, 72($a1)
+    sw $a1, 68($t0)
+    sw $zero, 68($a1)
     move $v0, $a0
     jr $ra
 
@@ -183,10 +262,18 @@ print_relToPar:
     li $v0, 1
     move $a0, $t0
     syscall
-    lw $a0, 72($a0)
+    lw $a0, 68($a0)
     j printGolfers
 
 finish:
+    jr $ra
+
+freeList: 
+    beqz $a0, finishFree
+    lw $t1, 68($a0)
+    jal freeList
+
+finishFree:
     jr $ra
 
 sort:
@@ -194,7 +281,7 @@ sort:
     beqz $t0, finishSort
 sortLoop:
     move $t1, $t0 #outer loop
-    lw $t2, 72($t0) #$t2 = current -> next
+    lw $t2, 68($t0) #$t2 = current -> next
 
     beqz $t2, finishOuterLoop
 
@@ -209,14 +296,17 @@ sortLoop:
 
 swap: 
     #swapping t1 and t2 in list
-    lw $t3, 72($t2)
-    sw $t2, 72($t1)
-    sw $t1, 72($t2)
-    sw $t3, 72($t0)
+    lw $t3, 68($t2)
+    sw $t2, 68($t1)
+    sw $t1, 68($t2)
+    sw $t3, 68($t0)
 
     j sortLoop
 
 finishOuterLoop:
+    jr $ra
+
+finishSort:
     jr $ra
 
 compare:
@@ -236,13 +326,4 @@ branchLessThan:
     jr $ra
 branchGreaterThan:
     li $v0, 1
-    jr $ra
-finishSort:
-    jr $ra
-freeList: 
-    beqz $a0, finishFree
-    lw $t1, 72($a0)
-    jal freeList
-
-finishFree:
     jr $ra
