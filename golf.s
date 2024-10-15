@@ -1,4 +1,5 @@
 .data
+    .align 2
    _input_error: .asciiz "Input invalid \n"
    _golferName_input: .asciiz "Player name: "
    _golferPar_message: .asciiz "Enter par: "
@@ -7,7 +8,7 @@
    _golferSwings_input: .asciiz "Player's swings: "
    newline: .asciiz "\n"
    head: .word 0
-   _golfer_size: .word 72
+   _golfer_size: .word 80
    lastLine: .asciiz "DONE"
    _tempName_space: .space 64
    _golferName_space: .space 64
@@ -31,8 +32,6 @@ main:
     move $t0, $v0
     sw $t0, _golferPar_input
 
-getGolferInfo:
-#loop for multiple inputs
 golferInputLoop:
     addi $sp, $sp, -4
     sw $ra, 0($sp)
@@ -88,7 +87,7 @@ golferInputLoop:
 
     #storing memory for golf size
     li $v0, 9
-    li $a0, 76
+    li $a0, 80
     syscall
     move $t1, $v0
 
@@ -107,8 +106,6 @@ golferInputLoop:
     move $t4, $t1 
 
 copyName:
-   addi $sp, $sp, -4
-    sw $ra, 0($sp)
     lb $t5, 0($t3)
     sb $t5, 0($t4)
     addi $t3, $t3, 1
@@ -118,6 +115,9 @@ copyName:
 #insertGolfer
     lw $a0, head
     move $a1, $t1
+
+    addi $sp, $sp, -4
+    sw $ra, 0($sp)
     jal insertGolfer
 
     lw $ra, 0($sp)
