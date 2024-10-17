@@ -1,4 +1,4 @@
-1,100c1,401
+1,100c1,35
 < Schauffele -9
 < Horschel -7
 < Rose -7
@@ -101,403 +101,38 @@
 < Fichardt +22
 ---
 > Campillo
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Mckibbin
-> 83Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Henley
-> 66Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Schauffele
-> 62Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Scott
-> 71Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Hoge
-> 85Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Brown
-> 71Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Ancer
-> 81Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Bradley
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Morikawa
-> 73Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Oosthuizen
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Hillier
-> 74Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Clarke
-> 86Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Katsuragawa
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Hojgaard
-> 82Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Sharma
-> 74Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Perez
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Kirk
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Zalatoris
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Spieth
-> 76Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Migliozzi
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Hatton
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Harrington
-> 75Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Dean
-> 76Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Elvira
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > English
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Cejka
-> 86Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Stenson
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Fowler
-> 84Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Meronk
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Olesen
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Morrison
-> 82Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Crocker
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Fitzpatrick
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Kim
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Valimaki
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Horschel
-> 64Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Todd
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Ogletree
-> 90Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Mickelson
-> 82Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Eckroat
-> 83Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Ferguson
-> 75Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Lindh
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Kawamura
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Rai
-> 86Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Wang
-> 82Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Masaveu
-> 89Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Thompson
-> 83Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Conners
-> 76Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Koepka
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Mansell
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Cole
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Day
-> 72Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Siem
-> 85Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Fox
-> 76Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Bezuidenhout
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Bhatia
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Wallace
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Mcdonald
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Fichardt
-> 93Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Macintyre
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Horsfield
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Lowry
-> 67Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Olesen
-> 82Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Homa
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Catlin
-> 73Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Matsuyama
-> 83Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Poston
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Woodland
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Scheffler
-> 70Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Young
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Harman
-> 82Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Pavon
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Rahm
-> 70Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Kobori
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Hojgaard
-> 83Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Song
-> 85Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> An
-> 72Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Grillo
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Norrman
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Lee
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Taylor
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Straka
-> 75Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Manassero
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Burmester
-> 74Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Im
-> 70Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Lawrence
-> 65Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Johnson
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Hughes
-> 73Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Kitayama
-> 78Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Thomas
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Niemann
-> 81Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Cantlay
-> 76Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Kim
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Jordan
-> 71Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Noren
-> 72Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Burns
-> 77Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Scott
-> 79Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Rose
-> 64Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> Canter
-> 76Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
-> DONE
+> 80
+\ No newline at end of file

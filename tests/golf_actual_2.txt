@@ -1,9 +1,3 @@
 Scrub
-73Exception occurred at PC=0x0040023c
-0x00000048
-  Exception 7  [Bad data address]  occurred and ignored
 Woods
-68Exception occurred at PC=0x0040023c
-0x00000048
-  Exception 7  [Bad data address]  occurred and ignored
 DONE

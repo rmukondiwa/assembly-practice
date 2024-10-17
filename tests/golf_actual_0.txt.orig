@@ -1,7 +1,9 @@
 Loaded: /opt/homebrew/Cellar/spim/9.1.24/share/exceptions.s
 Enter par: Player name: Woods
 
-Player's swings: 71Exception occurred at PC=0x0040023c
-  Bad address in data/stack read: 0x00000048
-  Exception 7  [Bad data address]  occurred and ignored
-Player name: DONE
+Player's swings: 71Player name: DONE
+Woods
+-1Exception occurred at PC=0x004002d4
+  Unaligned address in inst/data fetch: 0x00000043
+  Exception 4  [Address error in inst/data fetch]  occurred and ignored
+Memory address out of bounds

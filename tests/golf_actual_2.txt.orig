@@ -1,12 +1,6 @@
 Loaded: /opt/homebrew/Cellar/spim/9.1.24/share/exceptions.s
 Enter par: Player name: Scrub
 
-Player's swings: 73Exception occurred at PC=0x0040023c
-  Bad address in data/stack read: 0x00000048
-  Exception 7  [Bad data address]  occurred and ignored
-Player name: Woods
+Player's swings: 73Player name: Woods
 
-Player's swings: 68Exception occurred at PC=0x0040023c
-  Bad address in data/stack read: 0x00000048
-  Exception 7  [Bad data address]  occurred and ignored
-Player name: DONE
+Player's swings: 68Player name: DONE

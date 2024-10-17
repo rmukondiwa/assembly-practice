@@ -1,4 +1,4 @@
-1,6c1,25
+1,6c1,7
 < Clark -3
 < Nichols -3
 < Trevino -1
@@ -7,27 +7,9 @@
 < Scrub +9
 ---
 > Scrub
-> 80Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Clark
-> 68Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Woods
-> 75Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Nichols
-> 68Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Schauffele
-> 76Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > Trevino
-> 70Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > DONE

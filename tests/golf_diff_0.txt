@@ -1,8 +1,10 @@
-1c1,5
+1c1,7
 < Woods -1
 ---
 > Woods
-> 71Exception occurred at PC=0x0040023c
-> 0x00000048
->   Exception 7  [Bad data address]  occurred and ignored
 > DONE
+> Woods
+> -1Exception occurred at PC=0x004002d4
+> 0x00000043
+>   Exception 4  [Address error in inst/data fetch]  occurred and ignored
+> Memory address out of bounds
